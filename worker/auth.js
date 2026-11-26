@@ -1,7 +1,10 @@
 // Password hashing and session handling for the staff portal.
 
 const encoder = new TextEncoder();
-const ITERATIONS = 120000;
+/* Cloudflare's WebCrypto caps PBKDF2 at 100,000 iterations and throws above
+   that, so this is the highest count the Worker runtime will accept. */
+const ITERATIONS = 100000;
+const MAX_ITERATIONS = 100000;
 
 function toBase64(bytes) {
   let binary = "";
@@ -31,7 +34,11 @@ export async function hashPassword(password) {
 export async function verifyPassword(password, stored) {
   const parts = String(stored || "").split("$");
   if (parts.length !== 4 || parts[0] !== "pbkdf2") return false;
-  const iterations = Number(parts[1]);
+  const storedIterations = Number(parts[1]);
+  const iterations =
+    Number.isFinite(storedIterations) && storedIterations > 0
+      ? Math.min(storedIterations, MAX_ITERATIONS)
+      : ITERATIONS;
   const expected = fromBase64(parts[3]);
   const actual = await derive(password, fromBase64(parts[2]), iterations);
   if (actual.length !== expected.length) return false;

@@ -4,7 +4,12 @@
   "modules": [
     { "name": "worker/index.js", "type": "esm", "path": "./worker/index.js" },
     { "name": "worker/db.js", "type": "esm", "path": "./worker/db.js" },
-    { "name": "worker/auth.js", "type": "esm", "path": "./worker/auth.js" }
+    { "name": "worker/auth.js", "type": "esm", "path": "./worker/auth.js" },
+    { "name": "worker/security.js", "type": "esm", "path": "./worker/security.js" },
+    { "name": "worker/media.js", "type": "esm", "path": "./worker/media.js" },
+    { "name": "worker/flier.js", "type": "esm", "path": "./worker/flier.js" },
+    { "name": "worker/people.js", "type": "esm", "path": "./worker/people.js" },
+    { "name": "worker/calendar.js", "type": "esm", "path": "./worker/calendar.js" }
   ],
   "assetsDirectory": "./public"
 }
