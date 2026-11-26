@@ -12,9 +12,9 @@ binding = "DB"
 database_name = "junior-high-masvingo"
 database_id = "1cc26a41-f97b-4d4f-a20e-5a8b15b88f09"
 
-[[r2_buckets]]
+[[kv_namespaces]]
 binding = "FILES"
-bucket_name = "junior-high-school-files"
+id = "4336bbbdd8164bb0a5af2f9937b3258a"
 
 [dev]
 port = 8787

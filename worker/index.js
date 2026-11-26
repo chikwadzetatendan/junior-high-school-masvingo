@@ -339,7 +339,7 @@ async function createApplication(request, env) {
     const filename = clean(entry.file.name, 160) || `${meta.kind}.${extension}`;
     const key = `applications/${ref}/${meta.kind}-${crypto.randomUUID()}.${extension}`;
     await env.FILES.put(key, await entry.file.arrayBuffer(), {
-      httpMetadata: { contentType: entry.file.type },
+      metadata: { contentType: entry.file.type },
     });
     await env.DB.prepare(
       `INSERT INTO application_documents
@@ -752,14 +752,14 @@ async function adminDocument(env, id) {
   if (!doc) return bad("Document not found.", 404);
   if (!env.FILES) return bad("File storage is not configured on this server.", 500);
 
-  const object = await env.FILES.get(doc.storage_key);
-  if (!object) return bad("The stored document could not be found.", 404);
+  const bytes = await env.FILES.get(doc.storage_key, "arrayBuffer");
+  if (!bytes) return bad("The stored document could not be found.", 404);
 
   const safeName = String(doc.filename || "document").replace(/[^a-zA-Z0-9._-]+/g, "-");
   const contentType = Object.values(DOCUMENT_TYPES).some((ext) => doc.content_type === `image/${ext}`) || doc.content_type === "application/pdf"
     ? doc.content_type
     : "application/octet-stream";
-  return new Response(object.body, {
+  return new Response(bytes, {
     headers: {
       "Content-Type": contentType,
       "Content-Disposition": `attachment; filename="${safeName}"`,

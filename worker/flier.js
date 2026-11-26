@@ -288,7 +288,7 @@ async function saveFlierImage(env, eventId, contentType, bytes) {
   const extension = UPLOAD_TYPES[contentType] || "jpg";
   const name = `event-${eventId}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${extension}`;
   await env.FILES.put(`fliers/${name}`, bytes, {
-    httpMetadata: { contentType, cacheControl: "public, max-age=31536000, immutable" },
+    metadata: { contentType, cacheControl: "public, max-age=31536000, immutable" },
   });
   return `${FLIER_PREFIX}${name}`;
 }

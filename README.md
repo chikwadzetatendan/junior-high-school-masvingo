@@ -5,7 +5,7 @@ It is a single Cloudflare Worker that serves the public site, a JSON API, an
 admin portal, generated event fliers and calendar feeds — no framework, no build
 step, no runtime dependencies.
 
-**Stack:** Cloudflare Workers · Workers Static Assets · D1 (SQLite) · R2 (object storage) · vanilla ES modules + CSS
+**Stack:** Cloudflare Workers · Workers Static Assets · D1 (SQLite) · Workers KV (uploaded files) · vanilla ES modules + CSS
 
 ---
 
@@ -36,7 +36,7 @@ worker/
   security.js   Security headers/CSP, CSRF origin checks, rate limiting
   auth.js       Password hashing (PBKDF2), hashed session tokens, cookies
   db.js         D1 schema, migrations, settings and seed data
-  media.js      Image validation and serving from R2
+  media.js      Image validation and serving from the FILES namespace
   flier.js      Server-side event flier rendering
   people.js     Staff photo handling
   calendar.js   iCalendar (ICS) generation
@@ -44,7 +44,7 @@ public/
   index.html    Public single-page site
   admin.html    Staff portal shell
   assets/       app.js, admin.js, theme.js, theme-boot.js, styles.css, images
-wrangler.toml   Worker, assets, D1 and R2 bindings
+wrangler.toml   Worker, assets, D1 and KV bindings
 deploy.json     Deployment manifest
 ```
 
@@ -61,7 +61,7 @@ npm install
 npm run dev          # wrangler dev --local --port 8787 --ip 127.0.0.1
 ```
 
-Open <http://127.0.0.1:8787>. Local D1/R2 state is written under `.wrangler/`, so
+Open <http://127.0.0.1:8787>. Local D1/KV state is written under `.wrangler/`, so
 the first request creates the schema and seeds demo content automatically.
 
 Default local portal login (development only):
@@ -81,17 +81,18 @@ sign-in. The seed only runs while the `admins` table is empty.
 | --- | --- | --- |
 | `ASSETS` | Static assets | Files in `./public` |
 | `DB` | D1 database | All content, applications, sessions, rate-limit counters |
-| `FILES` | R2 bucket | Application documents, fliers, staff photos |
+| `FILES` | KV namespace | Application documents, fliers, staff photos |
 
 Before deploying, create the real resources and paste the generated IDs:
 
 ```bash
 npx wrangler d1 create junior-high-masvingo
-npx wrangler r2 bucket create junior-high-school-files
+npx wrangler kv namespace create junior-high-school-files
 ```
 
-Then update `database_id` in `wrangler.toml` (the committed value is the project's
-own database) and set the initial admin password as a secret:
+Then update `database_id` and the KV namespace `id` in `wrangler.toml` (the
+committed values are the project's own resources) and set the initial admin
+password as a secret:
 
 ```bash
 npx wrangler secret put ADMIN_PASSWORD
@@ -142,7 +143,7 @@ security headers below.
 `password`.
 
 `/events.ics` returns the events as an iCalendar download, and `/media/fliers/*`
-and `/media/people/*` stream images out of R2.
+and `/media/people/*` stream images out of the FILES namespace.
 
 ## Security
 
