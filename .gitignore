@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev-server.log
+cookies.txt
+.dev.vars
+.env
+.env.*
+*.log
+.cal.ics
+.cloud-attachments/
+.freebuff/
+.DS_Store
+Thumbs.db
