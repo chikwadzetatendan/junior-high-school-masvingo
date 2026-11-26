@@ -10,7 +10,7 @@ html_handling = "none"
 [[d1_databases]]
 binding = "DB"
 database_name = "junior-high-masvingo"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1cc26a41-f97b-4d4f-a20e-5a8b15b88f09"
 
 [[r2_buckets]]
 binding = "FILES"

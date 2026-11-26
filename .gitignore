@@ -11,3 +11,5 @@ cookies.txt
 .freebuff/
 .DS_Store
 Thumbs.db
+.admin-password.txt
+.wrangler-login.log

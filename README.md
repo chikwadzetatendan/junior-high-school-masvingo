@@ -90,8 +90,8 @@ npx wrangler d1 create junior-high-masvingo
 npx wrangler r2 bucket create junior-high-school-files
 ```
 
-Then update `database_id` in `wrangler.toml` (the committed value is a
-placeholder) and set the initial admin password as a secret:
+Then update `database_id` in `wrangler.toml` (the committed value is the project's
+own database) and set the initial admin password as a secret:
 
 ```bash
 npx wrangler secret put ADMIN_PASSWORD
