@@ -64,14 +64,18 @@ npm run dev          # wrangler dev --local --port 8787 --ip 127.0.0.1
 Open <http://127.0.0.1:8787>. Local D1/KV state is written under `.wrangler/`, so
 the first request creates the schema and seeds demo content automatically.
 
-Default local portal login (development only):
+Local portal login (development only). The seed reads `ADMIN_PASSWORD` from
+`.dev.vars`, so the password is whatever that file holds:
 
 | Username | Password |
 | --- | --- |
-| `admin` | `Masvingo2026` |
+| `admin` | the value of `ADMIN_PASSWORD` in `.dev.vars` |
+| `admin` | `Masvingo2026` — only when `.dev.vars` has no `ADMIN_PASSWORD`, or it is shorter than 10 characters |
 
-Set a real `ADMIN_PASSWORD` before deploying — see below — and change it on first
-sign-in. The seed only runs while the `admins` table is empty.
+The seed only runs while the `admins` table is empty, so add or change the
+`ADMIN_PASSWORD=` line in `.dev.vars` (git-ignored) before the first `npm run dev`,
+or delete `.wrangler/` state to seed again. Set a real `ADMIN_PASSWORD` before
+deploying — see below — and change it on first sign-in.
 
 ## Configuration
 

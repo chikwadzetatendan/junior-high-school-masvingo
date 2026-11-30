@@ -18,3 +18,8 @@ id = "4336bbbdd8164bb0a5af2f9937b3258a"
 
 [dev]
 port = 8787
+
+# Keep runtime logs and errors queryable in the dashboard, not just via `wrangler tail`.
+[observability]
+enabled = true
+head_sampling_rate = 1
